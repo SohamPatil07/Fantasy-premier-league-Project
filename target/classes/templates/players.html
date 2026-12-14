@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container" style="max-width:960px">
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h4">Players</h1>
+  <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary btn-sm" th:href="@{/admin/players/new}">Add player</a>
+</div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><input class="form-control" name="q" th:value="${q}" placeholder="Search by name"></div>
+  <div class="col-md-3"><select class="form-select" name="club"><option value="">All clubs</option>
+    <option th:each="c : ${clubs}" th:text="${c}" th:selected="${c} == ${club}"></option></select></div>
+  <div class="col-md-2"><select class="form-select" name="position"><option value="">All positions</option>
+    <option th:each="p : ${positions}" th:text="${p}" th:selected="${p} == ${position}"></option></select></div>
+  <div class="col-md-2"><select class="form-select" name="sort">
+    <option th:each="s : ${ {'name','price','points'} }" th:value="${s}" th:text="|Sort: ${s}|" th:selected="${s} == ${sort}"></option></select></div>
+  <div class="col-md-1"><button class="btn btn-outline-secondary w-100">Go</button></div>
+</form>
+<div class="table-responsive"><table class="table">
+  <tr><th>Name</th><th>Club</th><th>Position</th><th>Price</th><th>Points</th><th sec:authorize="hasRole('ADMIN')">Actions</th></tr>
+  <tr th:each="p : ${players}">
+    <td><span th:text="${p.name}"></span> <small th:unless="${p.available}" class="text-muted">(unavailable)</small></td>
+    <td th:text="${p.club}"></td><td th:text="${p.position}"></td><td th:text="${p.price}"></td><td th:text="${p.totalPoints}"></td>
+    <td sec:authorize="hasRole('ADMIN')">
+      <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/players/{id}/edit(id=${p.id})}">Edit</a>
+      <form th:action="@{/admin/players/{id}/delete(id=${p.id})}" method="post"><button class="btn btn-sm btn-outline-danger">Delete</button></form></div>
+    </td>
+  </tr>
+</table></div>
+<p th:if="${players.isEmpty()}">No players match your search.</p>
+</main>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container" style="max-width:800px">
+<h1 class="h4">Pick your team</h1>
+<p>11 players: 1 GK, 3 to 5 DEF, 2 to 5 MID, 1 to 3 FWD. Budget 80.0, at most 3 per club.</p>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<form th:action="@{${action}}" th:object="${form}" method="post">
+  <label class="form-label">Team name</label>
+  <input class="form-control" th:field="*{name}">
+  <div class="text-danger small mb-3" th:errors="*{name}"></div>
+  <table class="table table-sm">
+    <tr><th>Pick</th><th>Name</th><th>Club</th><th>Position</th><th>Price</th></tr>
+    <tr th:each="p : ${players}">
+      <td><input class="form-check-input" type="checkbox" th:field="*{playerIds}" th:value="${p.id}"></td>
+      <td th:text="${p.available} ? ${p.name} : |${p.name} (unavailable)|"></td><td th:text="${p.club}"></td><td th:text="${p.position}"></td><td th:text="${p.price}"></td>
+    </tr>
+  </table>
+  <button class="btn btn-primary mb-4">Save team</button> <a class="btn btn-link mb-4" th:href="@{/team}">Cancel</a>
+</form>
+</main>
+</body></html>

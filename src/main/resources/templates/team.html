@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container" style="max-width:800px">
+<div th:if="${team == null}">
+  <h1 class="h4">My Team</h1><p>You don't have a team yet.</p>
+  <a class="btn btn-primary" th:href="@{/team/new}">Create team</a>
+</div>
+<div th:if="${team != null}">
+  <h1 class="h4" th:text="${team.name}"></h1>
+  <p th:text="|Points: ${points}. Spent: ${cost}. Remaining: ${remaining}.|"></p>
+  <table class="table">
+    <tr><th>Name</th><th>Club</th><th>Position</th><th>Price</th><th>Points</th></tr>
+    <tr th:each="p : ${players}"><td th:text="${p.available} ? ${p.name} : |${p.name} (unavailable)|"></td><td th:text="${p.club}"></td><td th:text="${p.position}"></td><td th:text="${p.price}"></td><td th:text="${p.totalPoints}"></td></tr>
+  </table>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" th:href="@{/team/edit}">Edit team</a>
+    <form th:action="@{/team/delete}" method="post"><button class="btn btn-outline-danger">Delete team</button></form>
+  </div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container" style="max-width:420px">
+<h1 class="h4 mb-3">Log in</h1>
+<div th:if="${param.error}" class="alert alert-danger">Wrong email or password.</div>
+<div th:if="${param.registered}" class="alert alert-success">Account created. Log in to continue.</div>
+<form th:action="@{/login}" method="post">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control mb-3" id="email" name="email" type="email" required>
+  <label class="form-label" for="password">Password</label>
+  <input class="form-control mb-3" id="password" name="password" type="password" required>
+  <button class="btn btn-primary">Log in</button>
+</form>
+</main>
+</body></html>
