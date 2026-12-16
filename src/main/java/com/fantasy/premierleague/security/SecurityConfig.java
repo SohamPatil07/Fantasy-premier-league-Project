@@ -1,6 +1,7 @@
 package com.fantasy.premierleague.security;
 import org.springframework.context.annotation.*;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -18,7 +19,8 @@ public class SecurityConfig {
         .csrf(c -> c.disable())
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/login").permitAll()
-            .anyRequest().authenticated())
+            .requestMatchers(HttpMethod.GET, "/api/players/**").authenticated()
+            .anyRequest().hasRole("ADMIN"))
         .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         .addFilterBefore(new JwtFilter(jwt, false), UsernamePasswordAuthenticationFilter.class)
         .build();
@@ -31,7 +33,7 @@ public class SecurityConfig {
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .logout(l -> l.disable())
         .authorizeHttpRequests(a -> a.requestMatchers("/", "/login", "/logout", "/register", "/about", "/error").permitAll()
-            .requestMatchers("/admin/users/**").hasRole("ADMIN")
+            .requestMatchers("/admin/**").hasRole("ADMIN")
             .anyRequest().authenticated())
         .exceptionHandling(e -> e.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
         .addFilterBefore(new JwtFilter(jwt, true), UsernamePasswordAuthenticationFilter.class)

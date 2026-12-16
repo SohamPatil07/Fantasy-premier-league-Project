@@ -11,7 +11,7 @@
       <h1 class="tl-page-title">Players</h1>
       <p class="tl-subtitle">Filter by club, position, or sort by price and total points.</p>
     </div>
-    <a sec:authorize="isAuthenticated()" class="btn-tl-primary" th:href="@{/admin/players/new}">+ Add player</a>
+    <a sec:authorize="hasRole('ADMIN')" class="btn-tl-primary" th:href="@{/admin/players/new}">+ Add player</a>
   </div>
 
   <div th:if="${error}" class="alert alert-danger mb-3" th:text="${error}"></div>
@@ -54,7 +54,7 @@
             <th>Position</th>
             <th>Price</th>
             <th>Points</th>
-            <th sec:authorize="isAuthenticated()">Actions</th>
+            <th sec:authorize="hasRole('ADMIN')">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -69,7 +69,7 @@
             </td>
             <td class="fw-semibold" th:text="${p.price}"></td>
             <td class="fw-bold" style="color:var(--tl-yellow);" th:text="${p.totalPoints}"></td>
-            <td sec:authorize="isAuthenticated()">
+            <td sec:authorize="hasRole('ADMIN')">
               <div class="d-flex gap-2">
                 <a class="btn-tl-outline btn-tl-sm" th:href="@{/admin/players/{id}/edit(id=${p.id})}">Edit</a>
                 <form th:action="@{/admin/players/{id}/delete(id=${p.id})}" method="post" class="m-0">
