@@ -18,12 +18,13 @@ public class TeamController {
 
   @GetMapping("/team")
   String view(Principal me, Model m) {
+    m.addAttribute("settings", service.settings());
     service.find(me.getName()).ifPresent(team -> {
       var list = team.getPicks().stream().map(TeamPlayer::getPlayer).toList();
       m.addAttribute("team", team);
       m.addAttribute("players", list);
       m.addAttribute("cost", service.cost(list));
-      m.addAttribute("remaining", TeamService.BUDGET.subtract(service.cost(list)));
+      m.addAttribute("remaining", service.budget().subtract(service.cost(list)));
       m.addAttribute("points", list.stream().mapToInt(Player::getTotalPoints).sum());
     });
     return "team";
@@ -60,6 +61,7 @@ public class TeamController {
   private String form(Model m, TeamForm f, String action) {
     m.addAttribute("form", f);
     m.addAttribute("action", action);
+    m.addAttribute("settings", service.settings());
     m.addAttribute("players", players.findAll(Sort.by("position", "name")));
     return "team-form";
   }

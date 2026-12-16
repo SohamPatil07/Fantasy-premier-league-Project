@@ -34,6 +34,7 @@ public class SecurityConfig {
         .logout(l -> l.disable())
         .authorizeHttpRequests(a -> a.requestMatchers("/", "/login", "/logout", "/register", "/about", "/error").permitAll()
             .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/team/**").hasRole("USER")
             .anyRequest().authenticated())
         .exceptionHandling(e -> e.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
         .addFilterBefore(new JwtFilter(jwt, true), UsernamePasswordAuthenticationFilter.class)

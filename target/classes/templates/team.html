@@ -8,7 +8,7 @@
   <div th:if="${team == null}" class="tl-card text-center py-5">
     <div class="tl-eyebrow">Your Squad</div>
     <h1 class="tl-page-title mb-2">You don't have a team yet</h1>
-    <p class="tl-subtitle mb-4">Pick 11 players within the 80.0 budget to enter the season.</p>
+    <p class="tl-subtitle mb-4" th:text="|Pick 11 players within the ${settings.budget} budget to enter the season.|"></p>
     <a class="btn-tl-primary" th:href="@{/team/new}">Create team &#8599;</a>
   </div>
 

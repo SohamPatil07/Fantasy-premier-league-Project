@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container pb-5" style="max-width:680px">
+
+  <div class="tl-card">
+    <div class="tl-eyebrow">Admin</div>
+    <h1 class="tl-page-title mb-2" style="font-size:1.6rem;">League Rules &amp; Budget</h1>
+    <p class="tl-subtitle mb-4">Update the squad budget, position limits, and club cap. Users will immediately see and follow these rules.</p>
+
+    <div th:if="${param.saved}" class="alert alert-success mb-3">League settings updated.</div>
+    <div th:if="${error}" class="alert alert-danger mb-3" th:text="${error}"></div>
+
+    <form th:object="${settings}" th:action="@{/admin/settings}" method="post">
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Squad Budget (20.0 – 200.0)</label>
+          <input class="form-control" th:field="*{budget}">
+          <div class="text-danger small mt-1" th:errors="*{budget}"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Max Players Per Club (1 – 11)</label>
+          <input class="form-control" type="number" th:field="*{maxPerClub}">
+          <div class="text-danger small mt-1" th:errors="*{maxPerClub}"></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Min Defenders (DEF)</label>
+          <input class="form-control" type="number" th:field="*{minDef}">
+          <div class="text-danger small mt-1" th:errors="*{minDef}"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Max Defenders (DEF)</label>
+          <input class="form-control" type="number" th:field="*{maxDef}">
+          <div class="text-danger small mt-1" th:errors="*{maxDef}"></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Min Midfielders (MID)</label>
+          <input class="form-control" type="number" th:field="*{minMid}">
+          <div class="text-danger small mt-1" th:errors="*{minMid}"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Max Midfielders (MID)</label>
+          <input class="form-control" type="number" th:field="*{maxMid}">
+          <div class="text-danger small mt-1" th:errors="*{maxMid}"></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">Min Forwards (FWD)</label>
+          <input class="form-control" type="number" th:field="*{minFwd}">
+          <div class="text-danger small mt-1" th:errors="*{minFwd}"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Max Forwards (FWD)</label>
+          <input class="form-control" type="number" th:field="*{maxFwd}">
+          <div class="text-danger small mt-1" th:errors="*{maxFwd}"></div>
+        </div>
+      </div>
+
+      <button class="btn-tl-primary">Save settings</button>
+    </form>
+  </div>
+
+</main>
+</body>
+</html>

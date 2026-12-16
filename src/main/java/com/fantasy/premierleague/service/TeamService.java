@@ -10,10 +10,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 @Service @RequiredArgsConstructor
 public class TeamService {
-  public static final BigDecimal BUDGET = new BigDecimal("80.0");
   private final FantasyTeamRepository teams;
   private final PlayerRepository players;
   private final UserRepository users;
+  private final LeagueSettingsService settingsService;
+
+  public LeagueSettings settings() { return settingsService.get(); }
+  public BigDecimal budget() { return settingsService.get().getBudget(); }
 
   public Optional<FantasyTeam> find(String email) { return teams.findByUserEmail(email); }
 
@@ -30,12 +33,17 @@ public class TeamService {
     var positions = chosen.stream().collect(Collectors.groupingBy(Player::getPosition, Collectors.counting()));
     long gk = positions.getOrDefault(Position.GK, 0L), def = positions.getOrDefault(Position.DEF, 0L),
         mid = positions.getOrDefault(Position.MID, 0L), fwd = positions.getOrDefault(Position.FWD, 0L);
-    if (gk != 1 || def < 3 || def > 5 || mid < 2 || mid > 5 || fwd < 1 || fwd > 3)
-      return "Pick 1 GK, 3 to 5 DEF, 2 to 5 MID and 1 to 3 FWD.";
-    if (chosen.stream().collect(Collectors.groupingBy(Player::getClub, Collectors.counting())).values().stream().anyMatch(n -> n > 3))
-      return "At most 3 players from one club.";
+    LeagueSettings s = settingsService.get();
+    if (gk != 1 || def < s.getMinDef() || def > s.getMaxDef()
+        || mid < s.getMinMid() || mid > s.getMaxMid()
+        || fwd < s.getMinFwd() || fwd > s.getMaxFwd())
+      return "Pick 1 GK, " + s.getMinDef() + " to " + s.getMaxDef() + " DEF, "
+          + s.getMinMid() + " to " + s.getMaxMid() + " MID and "
+          + s.getMinFwd() + " to " + s.getMaxFwd() + " FWD.";
+    if (chosen.stream().collect(Collectors.groupingBy(Player::getClub, Collectors.counting())).values().stream().anyMatch(n -> n > s.getMaxPerClub()))
+      return "At most " + s.getMaxPerClub() + " players from one club.";
     BigDecimal cost = cost(chosen);
-    if (cost.compareTo(BUDGET) > 0) return "Over budget: " + cost + " of " + BUDGET + ".";
+    if (cost.compareTo(s.getBudget()) > 0) return "Over budget: " + cost + " of " + s.getBudget() + ".";
     var sameName = teams.findByName(form.getName().trim());
     if (sameName.isPresent() && (team == null || !sameName.get().getId().equals(team.getId()))) return "That team name is taken.";
 

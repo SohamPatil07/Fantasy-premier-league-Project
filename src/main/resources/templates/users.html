@@ -9,9 +9,12 @@
     <div>
       <div class="tl-eyebrow">Admin</div>
       <h1 class="tl-page-title">Users</h1>
-      <p class="tl-subtitle">Registered managers and their active fantasy squads.</p>
+      <p class="tl-subtitle">Manage registered managers, inspect their squads, or remove accounts.</p>
     </div>
   </div>
+
+  <div th:if="${error}" class="alert alert-danger mb-3" th:text="${error}"></div>
+  <div th:if="${success}" class="alert alert-success mb-3" th:text="${success}"></div>
 
   <div class="tl-table-wrap">
     <div class="table-responsive">
@@ -22,6 +25,7 @@
             <th>Email</th>
             <th>Role</th>
             <th>Team</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -34,6 +38,18 @@
                     th:text="${u.role}"></span>
             </td>
             <td th:text="${teamNames.get(u.id)} ?: '—'"></td>
+            <td>
+              <div class="d-flex gap-2">
+                <a th:if="${teamNames.get(u.id) != null}"
+                   class="btn-tl-outline btn-tl-sm"
+                   th:href="@{/admin/users/{id}/team(id=${u.id})}">View team</a>
+                <form th:unless="${u.role == 'ADMIN'}"
+                      th:action="@{/admin/users/{id}/delete(id=${u.id})}"
+                      method="post" class="m-0">
+                  <button class="btn-tl-danger">Delete</button>
+                </form>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>

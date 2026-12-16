@@ -8,27 +8,25 @@
   <div class="tl-card">
     <div class="tl-eyebrow">How to play</div>
     <h1 class="tl-page-title mb-3">About Touchline</h1>
-    <p class="tl-subtitle mb-4" style="line-height:1.65;">
-      A college project: pick 11 players within a budget of 80.0, with at most 3 from one club.
-      Points are entered by an admin. It is not an official Premier League product.
-    </p>
+    <p class="tl-subtitle mb-4" style="line-height:1.65;"
+       th:text="|A college project: pick 11 players within a budget of ${settings.budget}, with at most ${settings.maxPerClub} from one club. Points are entered by an admin. It is not an official Premier League product.|"></p>
     <div class="row g-3">
       <div class="col-md-4">
         <div class="tl-feature-card h-100">
           <h3>11 Players</h3>
-          <p>1 GK, 3&ndash;5 DEF, 2&ndash;5 MID, and 1&ndash;3 FWD.</p>
+          <p th:text="|1 GK, ${settings.minDef}-${settings.maxDef} DEF, ${settings.minMid}-${settings.maxMid} MID, and ${settings.minFwd}-${settings.maxFwd} FWD.|"></p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="tl-feature-card h-100">
-          <h3>80.0 Budget</h3>
+          <h3 th:text="|${settings.budget} Budget|"></h3>
           <p>Balance superstars with value picks to stay under the cap.</p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="tl-feature-card h-100">
-          <h3>Max 3 / Club</h3>
-          <p>No more than three players from any single Premier League club.</p>
+          <h3 th:text="|Max ${settings.maxPerClub} / Club|"></h3>
+          <p>Limit players from any single Premier League club.</p>
         </div>
       </div>
     </div>

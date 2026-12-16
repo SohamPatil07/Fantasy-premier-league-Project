@@ -10,6 +10,12 @@ CREATE TABLE fantasy_teams (id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT
 CREATE TABLE team_players (id BIGINT AUTO_INCREMENT PRIMARY KEY, team_id BIGINT NOT NULL, player_id BIGINT NOT NULL,
   UNIQUE (team_id, player_id), FOREIGN KEY (team_id) REFERENCES fantasy_teams(id) ON DELETE CASCADE,
   FOREIGN KEY (player_id) REFERENCES players(id));
+CREATE TABLE league_settings (id BIGINT PRIMARY KEY, budget DECIMAL(5,1) NOT NULL DEFAULT 80.0,
+  min_def INT NOT NULL DEFAULT 3, max_def INT NOT NULL DEFAULT 5,
+  min_mid INT NOT NULL DEFAULT 2, max_mid INT NOT NULL DEFAULT 5,
+  min_fwd INT NOT NULL DEFAULT 1, max_fwd INT NOT NULL DEFAULT 3,
+  max_per_club INT NOT NULL DEFAULT 3);
+INSERT INTO league_settings (id,budget,min_def,max_def,min_mid,max_mid,min_fwd,max_fwd,max_per_club) VALUES (1,80.0,3,5,2,5,1,3,3);
 INSERT INTO users (name,email,password,role) VALUES ('Admin','admin@fpl.com','$2b$10$US1ErO7xroQzTXMWmicjtezB5.tCoyvlX.HLZWnIPESEyXPXGIEOm','ADMIN');
 INSERT INTO players (name,club,position,price,total_points) VALUES
 ('David Raya','Arsenal','GK',5.5,60),

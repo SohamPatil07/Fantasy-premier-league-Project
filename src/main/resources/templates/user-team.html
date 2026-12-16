@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container pb-5" style="max-width:1080px">
+
+  <div class="tl-page-header">
+    <div>
+      <div class="tl-eyebrow">Admin &bull; Manager Squad</div>
+      <h1 class="tl-page-title" th:text="${team != null} ? ${team.name} : |${viewedUser.name}'s Team|"></h1>
+      <p class="tl-subtitle" th:text="|${viewedUser.name} (${viewedUser.email})|"></p>
+    </div>
+    <a class="btn-tl-outline btn-tl-sm" th:href="@{/admin/users}">&larr; Back to users</a>
+  </div>
+
+  <div th:if="${team == null}" class="tl-card text-center py-5">
+    <p class="m-0" style="color:var(--tl-muted);">This user has not created a fantasy team yet.</p>
+  </div>
+
+  <div th:if="${team != null}">
+    <div class="d-flex gap-3 flex-wrap mb-4">
+      <div class="tl-stat-pill">
+        <span class="tl-stat-label">Total Points</span>
+        <span class="tl-stat-val accent" th:text="${points}">0</span>
+      </div>
+      <div class="tl-stat-pill">
+        <span class="tl-stat-label">Squad Cost</span>
+        <span class="tl-stat-val" th:text="${cost}">0.0</span>
+      </div>
+      <div class="tl-stat-pill">
+        <span class="tl-stat-label">Remaining</span>
+        <span class="tl-stat-val" th:text="${remaining}">80.0</span>
+      </div>
+      <div class="tl-stat-pill">
+        <span class="tl-stat-label">Players</span>
+        <span class="tl-stat-val" th:text="${#lists.size(players)}">11</span>
+      </div>
+    </div>
+
+    <div class="tl-table-wrap">
+      <div class="table-responsive">
+        <table class="tl-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Club</th>
+              <th>Position</th>
+              <th>Price</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="p : ${players}">
+              <td class="fw-semibold" th:text="${p.name}"></td>
+              <td style="color:var(--tl-muted);" th:text="${p.club}"></td>
+              <td><span th:class="|tl-pos tl-pos-${p.position}|" th:text="${p.position}"></span></td>
+              <td class="fw-semibold" th:text="${p.price}"></td>
+              <td class="fw-bold" style="color:var(--tl-yellow);" th:text="${p.totalPoints}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

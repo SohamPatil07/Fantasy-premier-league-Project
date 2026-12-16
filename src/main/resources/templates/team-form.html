@@ -9,7 +9,8 @@
     <div>
       <div class="tl-eyebrow">Squad Builder</div>
       <h1 class="tl-page-title">Pick your team</h1>
-      <p class="tl-subtitle">11 players: 1 GK, 3&ndash;5 DEF, 2&ndash;5 MID, 1&ndash;3 FWD. Budget 80.0, max 3 per club.</p>
+      <p class="tl-subtitle"
+         th:text="|Recommended rules: 11 players (1 GK, ${settings.minDef}-${settings.maxDef} DEF, ${settings.minMid}-${settings.maxMid} MID, ${settings.minFwd}-${settings.maxFwd} FWD). Budget ${settings.budget}, max ${settings.maxPerClub} per club.|"></p>
     </div>
   </div>
 

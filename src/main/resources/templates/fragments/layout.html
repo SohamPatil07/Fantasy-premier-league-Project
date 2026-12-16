@@ -461,8 +461,9 @@
     </a>
     <div class="tl-nav-links">
       <a class="tl-nav-link" sec:authorize="isAuthenticated()" th:href="@{/players}">Players</a>
-      <a class="tl-nav-link" sec:authorize="isAuthenticated()" th:href="@{/team}">My Team</a>
+      <a class="tl-nav-link" sec:authorize="hasRole('USER')" th:href="@{/team}">My Team</a>
       <a class="tl-nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Users</a>
+      <a class="tl-nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/settings}">Settings</a>
       <a class="tl-nav-link" th:href="@{/about}">About</a>
       <a class="tl-nav-link" sec:authorize="isAnonymous()" th:href="@{/login}">Log in</a>
       <a class="btn-tl-primary btn-tl-sm" sec:authorize="isAnonymous()" th:href="@{/register}">Sign up</a>
