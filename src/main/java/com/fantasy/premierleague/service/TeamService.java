@@ -21,8 +21,9 @@ public class TeamService {
   @Transactional
   public String save(String email, TeamForm form) {
     FantasyTeam team = find(email).orElse(null);
-    Set<Long> ids = new HashSet<>(form.getPlayerIds());
-    if (ids.size() != 11 || form.getPlayerIds().size() != 11) return "Pick exactly 11 different players. You picked " + ids.size() + ".";
+    List<Long> rawIds = form.getPlayerIds() == null ? List.of() : form.getPlayerIds();
+    Set<Long> ids = new HashSet<>(rawIds);
+    if (ids.size() != 11 || rawIds.size() != 11) return "Pick exactly 11 different players. You picked " + ids.size() + ".";
     List<Player> chosen = players.findAllById(ids);
     if (chosen.size() != 11) return "A selected player no longer exists.";
     if (chosen.stream().anyMatch(p -> !p.isAvailable())) return "Remove unavailable players.";

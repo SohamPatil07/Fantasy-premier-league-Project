@@ -1,13 +1,45 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:800px">
-<h1 class="h4 mb-3">Users</h1>
-<table class="table">
-  <tr><th>Name</th><th>Email</th><th>Role</th><th>Team</th></tr>
-  <tr th:each="u : ${users}"><td th:text="${u.name}"></td><td th:text="${u.email}"></td><td th:text="${u.role}"></td><td th:text="${teamNames.get(u.id)}"></td></tr>
-</table>
+<main class="container pb-5" style="max-width:1080px">
+
+  <div class="tl-page-header">
+    <div>
+      <div class="tl-eyebrow">Admin</div>
+      <h1 class="tl-page-title">Users</h1>
+      <p class="tl-subtitle">Registered managers and their active fantasy squads.</p>
+    </div>
+  </div>
+
+  <div class="tl-table-wrap">
+    <div class="table-responsive">
+      <table class="tl-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Team</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="u : ${users}">
+            <td class="fw-semibold" th:text="${u.name}"></td>
+            <td style="color:var(--tl-muted);" th:text="${u.email}"></td>
+            <td>
+              <span class="tl-pos"
+                    th:style="${u.role == 'ADMIN'} ? 'background:rgba(246,224,73,0.16); color:var(--tl-yellow);' : 'background:rgba(255,255,255,0.08); color:var(--tl-text);'"
+                    th:text="${u.role}"></span>
+            </td>
+            <td th:text="${teamNames.get(u.id)} ?: '—'"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 </main>
-</body></html>
+</body>
+</html>

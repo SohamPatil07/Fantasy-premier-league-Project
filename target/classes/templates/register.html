@@ -1,18 +1,33 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:420px">
-<h1 class="h4 mb-3">Sign up</h1>
-<form th:action="@{/register}" th:object="${form}" method="post" novalidate>
-  <div class="mb-3"><label class="form-label">Name</label><input class="form-control" th:field="*{name}">
-    <div class="text-danger small" th:errors="*{name}"></div></div>
-  <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" th:field="*{email}">
-    <div class="text-danger small" th:errors="*{email}"></div></div>
-  <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" th:field="*{password}">
-    <div class="text-danger small" th:errors="*{password}"></div></div>
-  <button class="btn btn-primary">Create account</button>
-</form>
+<main class="container pb-5" style="max-width:440px">
+
+  <div class="tl-card mt-4">
+    <div class="tl-eyebrow">Join the league</div>
+    <h1 class="tl-page-title mb-3" style="font-size:1.6rem;">Create account</h1>
+    <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" th:field="*{name}" placeholder="Your name">
+        <div class="text-danger small mt-1" th:errors="*{name}"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" type="email" th:field="*{email}" placeholder="you@example.com">
+        <div class="text-danger small mt-1" th:errors="*{email}"></div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" th:field="*{password}">
+        <div class="text-danger small mt-1" th:errors="*{password}"></div>
+      </div>
+      <button class="btn-tl-primary w-100 justify-content-center">Create account</button>
+    </form>
+  </div>
+
 </main>
-</body></html>
+</body>
+</html>

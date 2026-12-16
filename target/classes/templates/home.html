@@ -1,10 +1,75 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:900px">
-<h1 class="h3">Fantasy Premier League</h1>
-<p>Browse players and their points. This is a student project and is not an official Premier League product.</p>
+<main class="container pb-5" style="max-width:1080px">
+
+  <section class="tl-hero">
+    <div>
+      <div class="tl-eyebrow">Your game. Your call.</div>
+      <h1 class="tl-hero-title">
+        Build your team.
+        <span class="accent">Own the season.</span>
+      </h1>
+      <p class="tl-subtitle mb-4" style="max-width:460px; font-size:1rem; line-height:1.6;">
+        Pick your starting eleven, stay within budget and climb the table. Every decision makes the difference.
+      </p>
+      <div class="d-flex gap-3 flex-wrap">
+        <a class="btn-tl-primary" sec:authorize="isAuthenticated()" th:href="@{/players}">Explore players &#8599;</a>
+        <a class="btn-tl-primary" sec:authorize="isAnonymous()" th:href="@{/login}">Explore players &#8599;</a>
+        <a class="btn-tl-outline" th:href="@{/about}">How to play</a>
+      </div>
+    </div>
+
+    <div class="tl-pitch-card">
+      <div class="tl-pitch-head">
+        <span>The Manager's View</span>
+        <span class="tl-pitch-ready">&bull; Ready</span>
+      </div>
+      <div class="tl-pitch-field">
+        <div class="tl-pitch-row">
+          <span class="tl-pitch-node"><span class="tl-dot"></span>ST</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>ST</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>ST</span>
+        </div>
+        <div class="tl-pitch-row">
+          <span class="tl-pitch-node"><span class="tl-dot"></span>MID</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>MID</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>MID</span>
+        </div>
+        <div class="tl-pitch-row">
+          <span class="tl-pitch-node"><span class="tl-dot"></span>DEF</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>DEF</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>DEF</span>
+          <span class="tl-pitch-node"><span class="tl-dot"></span>DEF</span>
+        </div>
+        <div class="tl-pitch-row">
+          <span class="tl-pitch-node"><span class="tl-dot tl-dot-gk"></span>GOALKEEPER</span>
+        </div>
+      </div>
+      <div class="tl-pitch-foot">
+        <span>Formation 4&ndash;3&ndash;3</span>
+        <span>11 Players</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-features">
+    <div class="tl-feature-card">
+      <h3>&#9917; Pick your XI</h3>
+      <p>Build a balanced squad of 11 players with at most 3 from any single club.</p>
+    </div>
+    <div class="tl-feature-card">
+      <h3>&#9670; Beat the budget</h3>
+      <p>Make every credit count and plan your transfers within the 80.0 budget.</p>
+    </div>
+    <div class="tl-feature-card">
+      <h3>&#8599; Chase the points</h3>
+      <p>Track player points and keep improving your starting lineup every week.</p>
+    </div>
+  </section>
+
 </main>
-</body></html>
+</body>
+</html>

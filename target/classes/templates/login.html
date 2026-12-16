@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:420px">
-<h1 class="h4 mb-3">Log in</h1>
-<div th:if="${param.error}" class="alert alert-danger">Wrong email or password.</div>
-<div th:if="${param.registered}" class="alert alert-success">Account created. Log in to continue.</div>
-<form th:action="@{/login}" method="post">
-  <label class="form-label" for="email">Email</label>
-  <input class="form-control mb-3" id="email" name="email" type="email" required>
-  <label class="form-label" for="password">Password</label>
-  <input class="form-control mb-3" id="password" name="password" type="password" required>
-  <button class="btn btn-primary">Log in</button>
-</form>
+<main class="container pb-5" style="max-width:440px">
+
+  <div class="tl-card mt-4">
+    <div class="tl-eyebrow">Welcome back</div>
+    <h1 class="tl-page-title mb-3" style="font-size:1.6rem;">Log in</h1>
+    <div th:if="${param.error}" class="alert alert-danger mb-3">Wrong email or password.</div>
+    <div th:if="${param.registered}" class="alert alert-success mb-3">Account created. Log in to continue.</div>
+    <div th:if="${param.logout}" class="alert alert-success mb-3">You have been logged out.</div>
+    <form th:action="@{/login}" method="post">
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" required>
+      </div>
+      <button class="btn-tl-primary w-100 justify-content-center">Log in</button>
+    </form>
+  </div>
+
 </main>
-</body></html>
+</body>
+</html>

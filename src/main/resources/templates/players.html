@@ -1,35 +1,92 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:960px">
-<div class="d-flex justify-content-between mb-3">
-  <h1 class="h4">Players</h1>
-  <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary btn-sm" th:href="@{/admin/players/new}">Add player</a>
-</div>
-<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-<form class="row g-2 mb-3" method="get">
-  <div class="col-md-4"><input class="form-control" name="q" th:value="${q}" placeholder="Search by name"></div>
-  <div class="col-md-3"><select class="form-select" name="club"><option value="">All clubs</option>
-    <option th:each="c : ${clubs}" th:text="${c}" th:selected="${c} == ${club}"></option></select></div>
-  <div class="col-md-2"><select class="form-select" name="position"><option value="">All positions</option>
-    <option th:each="p : ${positions}" th:text="${p}" th:selected="${p} == ${position}"></option></select></div>
-  <div class="col-md-2"><select class="form-select" name="sort">
-    <option th:each="s : ${ {'name','price','points'} }" th:value="${s}" th:text="|Sort: ${s}|" th:selected="${s} == ${sort}"></option></select></div>
-  <div class="col-md-1"><button class="btn btn-outline-secondary w-100">Go</button></div>
-</form>
-<div class="table-responsive"><table class="table">
-  <tr><th>Name</th><th>Club</th><th>Position</th><th>Price</th><th>Points</th><th sec:authorize="hasRole('ADMIN')">Actions</th></tr>
-  <tr th:each="p : ${players}">
-    <td><span th:text="${p.name}"></span> <small th:unless="${p.available}" class="text-muted">(unavailable)</small></td>
-    <td th:text="${p.club}"></td><td th:text="${p.position}"></td><td th:text="${p.price}"></td><td th:text="${p.totalPoints}"></td>
-    <td sec:authorize="hasRole('ADMIN')">
-      <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/players/{id}/edit(id=${p.id})}">Edit</a>
-      <form th:action="@{/admin/players/{id}/delete(id=${p.id})}" method="post"><button class="btn btn-sm btn-outline-danger">Delete</button></form></div>
-    </td>
-  </tr>
-</table></div>
-<p th:if="${players.isEmpty()}">No players match your search.</p>
+<main class="container pb-5" style="max-width:1080px">
+
+  <div class="tl-page-header">
+    <div>
+      <div class="tl-eyebrow">Scouting</div>
+      <h1 class="tl-page-title">Players</h1>
+      <p class="tl-subtitle">Filter by club, position, or sort by price and total points.</p>
+    </div>
+    <a sec:authorize="isAuthenticated()" class="btn-tl-primary" th:href="@{/admin/players/new}">+ Add player</a>
+  </div>
+
+  <div th:if="${error}" class="alert alert-danger mb-3" th:text="${error}"></div>
+
+  <div class="tl-card mb-4" style="padding:1rem 1.15rem;">
+    <form class="row g-2 align-items-center" method="get">
+      <div class="col-md-4">
+        <input class="form-control" name="q" th:value="${q}" placeholder="Search by player name...">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="club">
+          <option value="">All clubs</option>
+          <option th:each="c : ${clubs}" th:text="${c}" th:selected="${c} == ${club}"></option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="position">
+          <option value="">All positions</option>
+          <option th:each="p : ${positions}" th:text="${p}" th:selected="${p} == ${position}"></option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="sort">
+          <option th:each="s : ${ {'name','price','points'} }" th:value="${s}" th:text="|Sort: ${s}|" th:selected="${s} == ${sort}"></option>
+        </select>
+      </div>
+      <div class="col-md-1">
+        <button class="btn-tl-primary w-100 justify-content-center" style="padding:0.55rem 0.75rem;">Go</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tl-table-wrap" th:unless="${players.isEmpty()}">
+    <div class="table-responsive">
+      <table class="tl-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Club</th>
+            <th>Position</th>
+            <th>Price</th>
+            <th>Points</th>
+            <th sec:authorize="isAuthenticated()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${players}">
+            <td>
+              <span class="fw-semibold" th:text="${p.name}"></span>
+              <small th:unless="${p.available}" class="ms-2 px-2 py-1 rounded" style="background:rgba(239,68,68,0.14); color:#fca5a5; font-size:0.72rem;">Unavailable</small>
+            </td>
+            <td style="color:var(--tl-muted);" th:text="${p.club}"></td>
+            <td>
+              <span th:class="|tl-pos tl-pos-${p.position}|" th:text="${p.position}"></span>
+            </td>
+            <td class="fw-semibold" th:text="${p.price}"></td>
+            <td class="fw-bold" style="color:var(--tl-yellow);" th:text="${p.totalPoints}"></td>
+            <td sec:authorize="isAuthenticated()">
+              <div class="d-flex gap-2">
+                <a class="btn-tl-outline btn-tl-sm" th:href="@{/admin/players/{id}/edit(id=${p.id})}">Edit</a>
+                <form th:action="@{/admin/players/{id}/delete(id=${p.id})}" method="post" class="m-0">
+                  <button class="btn-tl-danger">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div th:if="${players.isEmpty()}" class="tl-card text-center py-4">
+    <p class="m-0" style="color:var(--tl-muted);">No players match your search.</p>
+  </div>
+
 </main>
-</body></html>
+</body>
+</html>

@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:replace="~{fragments/layout :: head}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: nav}"></nav>
-<main class="container" style="max-width:600px">
-<h1 class="h4">Access denied</h1><p>Only an admin can open this page.</p>
+<main class="container pb-5" style="max-width:560px">
+
+  <div class="tl-card text-center py-5 mt-4">
+    <div class="tl-eyebrow">403 Forbidden</div>
+    <h1 class="tl-page-title mb-2">Access denied</h1>
+    <p class="tl-subtitle mb-4">Only an admin can open this page.</p>
+    <a class="btn-tl-outline" th:href="@{/}">Back to home</a>
+  </div>
+
 </main>
-</body></html>
+</body>
+</html>

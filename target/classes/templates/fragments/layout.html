@@ -1,24 +1,476 @@
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" data-bs-theme="dark">
 <head th:fragment="head">
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fantasy Premier League</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOUCHLINE — Fantasy Premier League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --tl-bg: #11161d;
+      --tl-bg-elevated: #171d26;
+      --tl-bg-card: #1a212c;
+      --tl-border: rgba(255, 255, 255, 0.09);
+      --tl-border-strong: rgba(255, 255, 255, 0.18);
+      --tl-text: #f3f5f8;
+      --tl-muted: #9aa4b2;
+      --tl-yellow: #f6e049;
+      --tl-yellow-hover: #ffe95c;
+      --tl-green: #2e7d32;
+      --tl-green-light: #388e3c;
+      --tl-danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(246, 224, 73, 0.06), transparent 60%),
+        radial-gradient(800px 420px at 85% 0%, rgba(46, 125, 50, 0.10), transparent 60%),
+        var(--tl-bg);
+      color: var(--tl-text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .tl-heading, .navbar-brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Navbar */
+    .tl-nav {
+      border-bottom: 1px solid var(--tl-border);
+      background: rgba(17, 22, 29, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 0;
+    }
+
+    .tl-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--tl-text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tl-brand:hover { color: var(--tl-text); }
+
+    .tl-brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--tl-yellow);
+      color: #11161d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .tl-brand-dot { color: var(--tl-yellow); }
+
+    .tl-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .tl-nav-link {
+      color: var(--tl-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .tl-nav-link:hover { color: var(--tl-yellow); }
+
+    /* Buttons */
+    .btn-tl-primary {
+      background: var(--tl-yellow);
+      color: #11161d;
+      border: 1px solid var(--tl-yellow);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-tl-primary:hover {
+      background: var(--tl-yellow-hover);
+      color: #11161d;
+      transform: translateY(-1px);
+    }
+
+    .btn-tl-outline {
+      background: transparent;
+      color: var(--tl-text);
+      border: 1px solid var(--tl-border-strong);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 9px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-tl-outline:hover {
+      border-color: var(--tl-yellow);
+      color: var(--tl-yellow);
+      background: rgba(246, 224, 73, 0.05);
+    }
+
+    .btn-tl-sm {
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: 7px;
+    }
+
+    .btn-tl-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 7px;
+    }
+
+    .btn-tl-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ffffff;
+    }
+
+    /* Cards & Surfaces */
+    .tl-card {
+      background: var(--tl-bg-card);
+      border: 1px solid var(--tl-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .tl-eyebrow {
+      color: var(--tl-yellow);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tl-page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .tl-subtitle {
+      color: var(--tl-muted);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0;
+    }
+
+    /* Tables */
+    .tl-table-wrap {
+      background: var(--tl-bg-card);
+      border: 1px solid var(--tl-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tl-table {
+      width: 100%;
+      margin: 0;
+      border-collapse: collapse;
+      color: var(--tl-text);
+    }
+
+    .tl-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--tl-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--tl-border);
+    }
+
+    .tl-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--tl-border);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    .tl-table tr:last-child td { border-bottom: none; }
+    .tl-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+    /* Position & Status Badges */
+    .tl-pos {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .tl-pos-GK  { background: rgba(246, 224, 73, 0.16); color: var(--tl-yellow); }
+    .tl-pos-DEF { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .tl-pos-MID { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+    .tl-pos-FWD { background: rgba(251, 146, 60, 0.16); color: #fdba74; }
+
+    .tl-stat-pill {
+      background: var(--tl-bg-card);
+      border: 1px solid var(--tl-border);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      display: inline-flex;
+      flex-direction: column;
+      min-width: 110px;
+    }
+
+    .tl-stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tl-muted);
+      font-weight: 600;
+    }
+
+    .tl-stat-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--tl-text);
+    }
+
+    .tl-stat-val.accent { color: var(--tl-yellow); }
+
+    /* Forms */
+    .form-control, .form-select {
+      background-color: var(--tl-bg-elevated);
+      border: 1px solid var(--tl-border-strong);
+      color: var(--tl-text);
+      border-radius: 9px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: var(--tl-bg-elevated);
+      border-color: var(--tl-yellow);
+      color: var(--tl-text);
+      box-shadow: 0 0 0 0.2rem rgba(246, 224, 73, 0.15);
+    }
+
+    .form-control::placeholder { color: #6b7685; }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--tl-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--tl-yellow);
+      border-color: var(--tl-yellow);
+    }
+
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      border-radius: 10px;
+    }
+
+    .alert-success {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      border-radius: 10px;
+    }
+
+    /* Home Hero & Pitch */
+    .tl-hero {
+      padding: 2.5rem 0 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .tl-hero { grid-template-columns: 1fr; }
+    }
+
+    .tl-hero-title {
+      font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin: 0 0 1rem;
+    }
+
+    .tl-hero-title .accent { color: var(--tl-yellow); display: block; }
+
+    .tl-pitch-card {
+      background: linear-gradient(165deg, #275d2b 0%, #1d4621 100%);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .tl-pitch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tl-yellow);
+      margin-bottom: 0.75rem;
+    }
+
+    .tl-pitch-ready { color: #d1fae5; }
+
+    .tl-pitch-field {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 1.1rem 0.75rem;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 36px,
+        transparent 36px,
+        transparent 72px
+      );
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tl-pitch-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .tl-pitch-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      letter-spacing: 0.04em;
+    }
+
+    .tl-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .tl-dot-gk { background: #e9d5ff; }
+
+    .tl-pitch-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #d1fae5;
+    }
+
+    .tl-pitch-foot span:last-child { color: var(--tl-yellow); }
+
+    .tl-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .tl-features { grid-template-columns: 1fr; }
+    }
+
+    .tl-feature-card {
+      background: var(--tl-bg-card);
+      border: 1px solid var(--tl-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tl-feature-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem;
+    }
+
+    .tl-feature-card p {
+      margin: 0;
+      color: var(--tl-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+  </style>
 </head>
 <body>
-<nav th:fragment="nav" class="navbar border-bottom mb-4">
-  <div class="container">
-    <a class="navbar-brand" th:href="@{/}">Fantasy Premier League</a>
-    <div class="d-flex gap-3 align-items-center">
-      <a sec:authorize="isAuthenticated()" th:href="@{/players}">Players</a>
-      <a sec:authorize="hasRole('USER')" th:href="@{/team}">My Team</a>
-      <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Users</a>
-      <a th:href="@{/about}">About</a>
-      <a sec:authorize="isAnonymous()" th:href="@{/login}">Log in</a>
-      <a sec:authorize="isAnonymous()" th:href="@{/register}">Sign up</a>
+<nav th:fragment="nav" class="tl-nav mb-4">
+  <div class="container d-flex justify-content-between align-items-center" style="max-width:1080px">
+    <a class="tl-brand" th:href="@{/}">
+      <span class="tl-brand-badge">&#9917;</span>
+      <span>TOUCHLINE<span class="tl-brand-dot">.</span></span>
+    </a>
+    <div class="tl-nav-links">
+      <a class="tl-nav-link" sec:authorize="isAuthenticated()" th:href="@{/players}">Players</a>
+      <a class="tl-nav-link" sec:authorize="isAuthenticated()" th:href="@{/team}">My Team</a>
+      <a class="tl-nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Users</a>
+      <a class="tl-nav-link" th:href="@{/about}">About</a>
+      <a class="tl-nav-link" sec:authorize="isAnonymous()" th:href="@{/login}">Log in</a>
+      <a class="btn-tl-primary btn-tl-sm" sec:authorize="isAnonymous()" th:href="@{/register}">Sign up</a>
       <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
-        <button class="btn btn-sm btn-outline-secondary">Log out</button>
+        <button class="btn-tl-outline btn-tl-sm">Log out</button>
       </form>
     </div>
   </div>
 </nav>
-</body></html>
+</body>
+</html>
